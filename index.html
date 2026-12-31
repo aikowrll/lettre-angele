@@ -48,6 +48,7 @@ button:active{transform:scale(.95)}
 <body>
 <audio id="heartSound" preload="auto" src="yeay-childrens.mp3"></audio>
 <audio id="fartSound" preload="auto" src="dry-fart(3).mp3"></audio>
+<audio id="backgroundMusic" preload="auto" src="67676.mp3" loop></audio>
 
 <div class="sparkle" style="top:12%;left:12%">✦</div>
 <div class="sparkle" style="top:20%;right:15%;animation-delay:1s">✧</div>
@@ -113,6 +114,10 @@ function openEnvelope(){
   const env=document.getElementById('envelope');
   if(env.classList.contains('open'))return;
   env.classList.add('open');
+  const music=document.getElementById('backgroundMusic');
+  music.volume=0.15;
+  const musicStart=music.play();
+  if(musicStart&&musicStart.catch)musicStart.catch(()=>{});
   setTimeout(()=>document.getElementById('introNext').style.display='inline-block',900);
 }
 function growHeart(){
