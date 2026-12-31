@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bonne année 2027 ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow:hidden;font-family:Georgia,serif;color:#fff0f5;background:radial-gradient(ellipse at 50% 20%,#54263f,#211323 60%,#100d19)}
+.screen{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:25px;opacity:0}
+.screen.active{display:flex;animation:fade .7s forwards}
+@keyframes fade{to{opacity:1}}
+h1{font-size:clamp(25px,7vw,38px);margin:12px 0;color:#ffd2e6}
+.subtitle{font-size:14px;letter-spacing:2px;color:#e8a9cb}
+.card{width:min(90vw,440px);padding:27px 23px;border-radius:22px;background:linear-gradient(145deg,#fff0f5,#f4c9df);color:#873d78;box-shadow:0 12px 45px #0005;line-height:1.65;font-size:17px}
+button{border:0;background:linear-gradient(135deg,#ed91bd,#a75caa);color:white;padding:13px 25px;border-radius:30px;font-size:17px;cursor:pointer;margin-top:22px;box-shadow:0 5px 20px #0004}
+button:active{transform:scale(.95)}
+.envelope{position:relative;width:230px;height:155px;background:#e88bb7;border-radius:7px;cursor:pointer;margin:55px auto 20px;box-shadow:0 12px 35px #0005}
+.envelope:before{content:"";position:absolute;inset:0;background:#f4b4d0;clip-path:polygon(0 0,50% 58%,100% 0);transform-origin:top;transition:transform .8s;z-index:3}
+.envelope.open:before{transform:rotateX(180deg)}
+.envelope:after{content:"❤️";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:35px;z-index:4}
+.paper{position:absolute;left:10px;right:10px;bottom:10px;height:125px;background:#fff0f5;color:#873d78;display:flex;align-items:center;justify-content:center;padding:12px;font-size:17px;border-radius:5px;transition:transform .8s,opacity .25s ease;z-index:2;opacity:0}
+.envelope.open .paper{transform:translateY(-85px);opacity:1;transition:transform .8s,opacity .25s ease .35s}
+.heart{font-size:95px;cursor:pointer;filter:drop-shadow(0 0 15px #ff77ae);transition:transform .25s}
+.heart:active{transform:scale(1.2)}
+.burst{animation:burst .6s forwards}
+@keyframes burst{0%{transform:scale(1);opacity:1}100%{transform:scale(3);opacity:0}}
+.message{margin-top:22px;display:none}
+.message.show{display:block;animation:fade .8s forwards}
+.arrow{font-size:35px;cursor:pointer;margin-top:25px;color:#ffc2df}
+.final-heart{font-size:125px;animation:heartbeat 1.2s infinite;filter:drop-shadow(0 0 25px #ff3d82)}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.signature{margin-top:25px;color:#f5bad8;font-size:17px}
+.date{font-size:13px;letter-spacing:3px;margin-top:15px;color:#d99abd}
+.gas-cloud{position:absolute;left:50%;top:40%;width:115px;height:100px;border-radius:48% 52% 46% 54%;background:radial-gradient(ellipse at 35% 25%,#ffd5ef,#f28acb 40%,#a64aab 75%,#713477);filter:drop-shadow(0 0 20px #ec85da);transform:translate(-50%,-50%);animation:gasBurst 1.25s ease-out forwards}
+.gas-cloud:before,.gas-cloud:after{content:"";position:absolute;background:inherit;border-radius:50%;z-index:-1}
+.gas-cloud:before{width:78px;height:76px;left:-25px;top:27px}
+.gas-cloud:after{width:83px;height:83px;right:-24px;top:12px}
+.gas-heart{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:43px;text-shadow:0 0 15px white;animation:gasBurst 1.25s forwards}
+@keyframes gasBurst{0%{transform:translate(-50%,-50%) scale(.25);opacity:0}25%{opacity:1}100%{transform:translate(-50%,-50%) scale(4);opacity:0;filter:blur(18px)}}
+.particle{position:absolute;left:50%;top:40%;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#fff0ff,#f48acb,#9749b5);box-shadow:0 0 13px #ed91dd;animation:scatter 1.2s ease-out forwards}
+@keyframes scatter{0%{opacity:1;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.5)}}
+.sparkle{position:absolute;color:#ffd5ec;opacity:.6;animation:twinkle 3s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
+</style>
+</head>
+<body>
+<audio id="heartSound" preload="auto" src="yeay-childrens.mp3"></audio>
+<audio id="fartSound" preload="auto" src="dry-fart(3).mp3"></audio>
+
+<div class="sparkle" style="top:12%;left:12%">✦</div>
+<div class="sparkle" style="top:20%;right:15%;animation-delay:1s">✧</div>
+<div class="sparkle" style="bottom:15%;left:18%;animation-delay:2s">✦</div>
+<div class="sparkle" style="bottom:22%;right:12%">✧</div>
+
+<section class="screen active" id="s0">
+  <div class="subtitle">1er janvier 2027 - bonne année</div>
+  <h1>Message légendaire pour chaton</h1>
+  <div class="envelope" id="envelope" onclick="openEnvelope()"><div class="paper">Salut mon p'tit cœur, bonne année ! ❤️</div></div>
+  <p style="font-size:14px;color:#e8b3cf">Clique sur l'enveloppe pour l'ouvrir</p>
+  <button id="introNext" style="display:none" onclick="go(1)">Continuer ❤️</button>
+</section>
+
+<section class="screen" id="s1">
+  <div class="subtitle">Appuie sur le ptit coeur...</div>
+  <div class="heart" id="heart" onclick="growHeart()">❤️</div>
+  <p id="heartHint">Il a quelque chose à te révéler.</p>
+  <div class="card message" id="heartMessage">t’es arrivée dans ma vie à la fin de l’année 2026, mais malgré ça t’as réussi à combler mon cœur comme très peu de personnes ont réussi à le faire, t’es aujourd’hui a mes yeux l’une des personnes qui compte le plus sur terre.</div>
+  <div class="arrow" id="heartArrow" style="display:none" onclick="go(2)">➜</div>
+</section>
+
+<section class="screen" id="s2">
+  <div class="subtitle" id="messageCounter">Quelques mots pour toi ❤️</div>
+  <div class="card" id="messageCard"></div>
+  <div class="arrow" onclick="nextMessage()">➜</div>
+</section>
+
+<section class="screen" id="s3">
+  <div class="subtitle">Une dernière chose...</div>
+  <div id="poopArea">
+    <button id="poop" style="font-size:65px;background:none;box-shadow:none" onclick="releaseGas()">💩</button>
+    <p id="poopHint">Clique dessus pour découvrir la surprise</p>
+  </div>
+  <div id="gasArea"></div>
+  <div class="card message" id="lastMessage">Enfin bref pardon pour le tunnel, mais j’ai pas tout mis sinon on y est encore jusqu’à demain mais merci pour tout angèle je t’aime très très fort et t’es une fille en or t’es géniale gegel changes pas !!!</div>
+  <div class="arrow" id="lastArrow" style="display:none" onclick="go(4)">➜</div>
+</section>
+
+<section class="screen" id="s4">
+  <div class="subtitle">Pour terminer cette petite lettre...</div>
+  <div class="final-heart">❤️</div>
+  <div class="card" style="margin-top:25px">Bonne année je te souhaite tout le bonheur du monde pour cette année 2027 ma gegel espèce de gros bébé !!!</div>
+  <div class="signature">Signé Liam, ton p'tit chat ❤️</div>
+  <div class="date">01.01.2027</div>
+</section>
+
+<script>
+let heartClicks=0;
+let messageIndex=0;
+function playAudio(id){
+  const audio=document.getElementById(id);
+  audio.pause();
+  audio.currentTime=0;
+  const p=audio.play();
+  if(p&&p.catch)p.catch(()=>{});
+}
+function go(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+}
+function openEnvelope(){
+  const env=document.getElementById('envelope');
+  if(env.classList.contains('open'))return;
+  env.classList.add('open');
+  setTimeout(()=>document.getElementById('introNext').style.display='inline-block',900);
+}
+function growHeart(){
+  const heart=document.getElementById('heart');
+  if(heartClicks>=5)return;
+  heartClicks++;
+  heart.style.transform=`scale(${1+heartClicks*.35})`;
+  if(heartClicks===5){
+    heart.classList.add('burst');
+    playAudio('heartSound');
+    document.getElementById('heartHint').style.display='none';
+    setTimeout(()=>{
+      heart.style.display='none';
+      document.getElementById('heartMessage').classList.add('show');
+      document.getElementById('heartArrow').style.display='block';
+    },550);
+  }
+}
+const messages=[
+`je voulais te remercier pour avoir toujours été là, pour m’avoir apporté le sourire, pour avoir discuté avec moi quand ça allait moins bien, pour avoir joué à roblox un nombre d’heure que je compte même plus, mais encore.. trop nombreux sont les bon souvenirs que j’ai de toi chaton et ceux-ci resteront gravés dans mon cœur à jamais, merci pour tout ces moments passé à tes côtés, je t’en suis infiniment reconnaissant.`,
+`je tenais aussi à te rappeler à quel point tu es intelligente, t’as toujours un avis hyper pertinent sur un grand nombre de sujet dont tu parles, le nombre de fois où je tenais un avis dont je pensais que c’était le bon alors qu’en réalité il ne l’était pas, et sur lequel tu m’as ouvert les yeux, ça aussi je m’en rappellerai toujours, mais bon ça tu le sais déjà, tu m’as fais devenir une meilleur personne angèle alors merci beaucoup.`,
+`je voulais aussi te rappeler que je suis là pour toi et ça a tout jamais si tu as besoin mon chat! Je sais bien que ça va pas toujours alors je suis là pour toi surtout n’hésite pas !`
+];
+function showMessage(){
+  const card=document.getElementById('messageCard');
+  card.classList.remove('show');
+  card.textContent=messages[messageIndex];
+  document.getElementById('messageCounter').textContent=`Message ${messageIndex+1} / 3 ❤️`;
+  void card.offsetWidth;
+  card.classList.add('show');
+}
+function nextMessage(){
+  messageIndex++;
+  if(messageIndex<messages.length)showMessage();
+  else go(3);
+}
+showMessage();
+
+function releaseGas(){
+  document.getElementById('poopArea').style.display='none';
+  playAudio('fartSound');
+  const area=document.getElementById('gasArea');
+  const cloud=document.createElement('div');
+  cloud.className='gas-cloud';
+  area.appendChild(cloud);
+  const heart=document.createElement('div');
+  heart.className='gas-heart';
+  heart.textContent='♥';
+  area.appendChild(heart);
+  const vectors=[[-110,-95],[100,-85],[-110,40],[110,55],[0,-120],[0,120],[-75,105],[85,105],[-145,-10],[145,-20],[-45,-145],[50,145]];
+  vectors.forEach(([x,y])=>{
+    const p=document.createElement('div');
+    p.className='particle';
+    p.style.setProperty('--x',x+'px');
+    p.style.setProperty('--y',y+'px');
+    area.appendChild(p);
+  });
+  setTimeout(()=>{
+    area.innerHTML='';
+    document.getElementById('lastMessage').classList.add('show');
+    document.getElementById('lastArrow').style.display='block';
+  },1450);
+}
+</script>
+</body>
+</html>
