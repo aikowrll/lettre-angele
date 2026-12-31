@@ -19,8 +19,8 @@ button:active{transform:scale(.95)}
 .envelope:before{content:"";position:absolute;inset:0;background:#f4b4d0;clip-path:polygon(0 0,50% 58%,100% 0);transform-origin:top;transition:transform .8s;z-index:3}
 .envelope.open:before{transform:rotateX(180deg)}
 .envelope:after{content:"❤️";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:35px;z-index:4}
-.paper{position:absolute;left:10px;right:10px;bottom:10px;height:125px;background:#fff0f5;color:#873d78;display:flex;align-items:center;justify-content:center;padding:12px;font-size:17px;border-radius:5px;transition:transform .8s,opacity .25s ease;z-index:2;opacity:0}
-.envelope.open .paper{transform:translateY(-85px);opacity:1;transition:transform .8s,opacity .25s ease .35s}
+.paper{position:absolute;left:10px;right:10px;bottom:10px;height:125px;background:#fff0f5;color:#873d78;display:flex;align-items:center;justify-content:center;padding:12px;font-size:17px;border-radius:5px;transition:transform .8s,opacity .25s ease,visibility 0s linear .25s;z-index:2;opacity:0;visibility:hidden;pointer-events:none}
+.envelope.open .paper{transform:translateY(-85px);opacity:1;visibility:visible;pointer-events:auto;transition:transform .8s,opacity .25s ease .35s,visibility 0s}
 .heart{font-size:95px;cursor:pointer;filter:drop-shadow(0 0 15px #ff77ae);transition:transform .25s}
 .heart:active{transform:scale(1.2)}
 .burst{animation:burst .6s forwards}
